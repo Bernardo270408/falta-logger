@@ -34,6 +34,7 @@ Use the most meaningful scope for the change. The scope does not necessarily nee
 - Describe what changed, preferably using an action verb.
 - Avoid generic descriptions such as `update`, `changes`, `fixes` or `final`.
 - Do not list individual filenames in the subject unless strictly necessary.
+- Do not reference temporary planning milestones or stage numbers (e.g., `Etapa 1`, `Etapa 2`) in commit subjects or bodies.
 
 Examples:
 
