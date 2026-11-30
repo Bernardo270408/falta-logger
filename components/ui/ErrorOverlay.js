@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { CORES } from '../util/theme';
+import { CORES } from '../../util/theme';
 
 export default function ErrorOverlay({ mensagem, aoTentarNovamente }) {
   return (

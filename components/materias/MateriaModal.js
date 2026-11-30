@@ -8,10 +8,10 @@ import {
   Text,
   View,
 } from 'react-native';
-import { useMateriaForm } from '../hooks/useMateriaForm';
-import { CORES } from '../util/theme';
+import { useMateriaForm } from '../../hooks/useMateriaForm';
+import { CORES } from '../../util/theme';
 import AreaSugestoes from './AreaSugestoes';
-import FormCampo from './FormCampo';
+import FormCampo from '../ui/FormCampo';
 import { styles } from './MateriaModal.styles';
 import MateriaModalAcoes from './MateriaModalAcoes';
 

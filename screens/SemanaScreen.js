@@ -10,7 +10,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import MateriaModal from '../components/MateriaModal';
+import MateriaModal from '../components/materias/MateriaModal';
 import {
   corConsumo,
   percentualConsumo,

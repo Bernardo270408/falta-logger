@@ -9,11 +9,11 @@ import {
   Text,
   View,
 } from 'react-native';
-import { useFaltasDiaForm } from '../hooks/useFaltasDiaForm';
-import { CORES } from '../util/theme';
+import { useFaltasDiaForm } from '../../hooks/useFaltasDiaForm';
+import { CORES } from '../../util/theme';
 import { styles } from './FaltasModal.styles';
 import FaltasSlotLista from './FaltasSlotLista';
-import FormCampo from './FormCampo';
+import FormCampo from '../ui/FormCampo';
 
 export default function FaltasModal({ visivel, data, onFechar }) {
   const {

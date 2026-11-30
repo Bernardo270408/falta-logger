@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { CORES } from '../util/theme';
+import { CORES } from '../../util/theme';
 import { styles } from './MateriaModal.styles';
 
 export default function MateriaModalAcoes({

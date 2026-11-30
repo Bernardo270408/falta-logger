@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import FaltasModal from '../components/FaltasModal';
+import FaltasModal from '../components/faltas/FaltasModal';
 import {
   corConsumo,
   percentualConsumo,

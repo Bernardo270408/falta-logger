@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import FaltasModal from '../components/FaltasModal';
+import FaltasModal from '../components/faltas/FaltasModal';
 import { statusDiaCalendario, useApp } from '../context/AppContext';
 import {
   NOMES_DIAS_SEMANA,

@@ -1,5 +1,5 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { CORES } from '../util/theme';
+import { CORES } from '../../util/theme';
 
 export default function LoadingOverlay({ mensagem = 'Carregando...' }) {
   return (

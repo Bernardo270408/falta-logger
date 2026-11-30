@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { CORES } from '../util/theme';
+import { CORES } from '../../util/theme';
 
 export default function FormCampo({
   label,
