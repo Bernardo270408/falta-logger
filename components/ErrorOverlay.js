@@ -1,9 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { CORES } from '../util/theme';
 
 export default function ErrorOverlay({ mensagem, aoTentarNovamente }) {
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>Ops! Ocorreu um erro</Text>
+      <Text style={styles.titulo}>Erro ao conectar com o servidor</Text>
       <Text style={styles.mensagem}>{mensagem}</Text>
       {aoTentarNovamente && (
         <Pressable style={styles.botao} onPress={aoTentarNovamente}>
@@ -20,30 +21,30 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
-    backgroundColor: '#f6f8fa',
+    backgroundColor: CORES.fundo,
   },
   titulo: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#b42318',
+    color: CORES.critico,
     marginBottom: 8,
+    textAlign: 'center',
   },
   mensagem: {
     fontSize: 14,
-    color: '#444d56',
+    color: CORES.textoSecundario,
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: 18,
   },
   botao: {
-    backgroundColor: '#1f6feb',
+    backgroundColor: CORES.primaria,
     paddingHorizontal: 18,
     paddingVertical: 10,
     borderRadius: 6,
   },
   textoBotao: {
-    color: '#ffffff',
+    color: CORES.textoInverso,
     fontWeight: '600',
     fontSize: 14,
   },
 });
-

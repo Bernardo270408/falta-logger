@@ -1,73 +1,89 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import GerenciarFaltaScreen from './screens/GerenciarFaltaScreen';
-import ListaFaltasScreen from './screens/ListaFaltasScreen';
-import ResumoScreen from './screens/ResumoScreen';
-import { FaltasProvider } from './store/FaltasContext';
+import ErrorOverlay from './components/ErrorOverlay';
+import LoadingOverlay from './components/LoadingOverlay';
+import { AppProvider, useApp } from './context/AppContext';
+import CalendarioScreen from './screens/CalendarioScreen';
+import HomeScreen from './screens/HomeScreen';
+import MateriasScreen from './screens/MateriasScreen';
+import SemanaScreen from './screens/SemanaScreen';
+import { CORES } from './util/theme';
 
-const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
 
-function AbasPrincipais() {
+function NavegacaoPrincipal() {
+  const { isLoading, error, carregarDados } = useApp();
+
+  if (isLoading) {
+    return <LoadingOverlay mensagem="Carregando dados do Firebase..." />;
+  }
+
+  if (error) {
+    return <ErrorOverlay mensagem={error} aoTentarNovamente={carregarDados} />;
+  }
+
   return (
-    <Tabs.Navigator
-      screenOptions={{
-        tabBarActiveTintColor: '#1f6feb',
-        headerStyle: { backgroundColor: '#1f6feb' },
-        headerTintColor: '#ffffff',
-      }}
-    >
-      <Tabs.Screen
-        name="Resumo"
-        component={ResumoScreen}
-        options={{
-          title: 'Resumo',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="pie-chart-outline" size={size} color={color} />
-          ),
+    <NavigationContainer>
+      <Tabs.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: CORES.primaria,
+          tabBarInactiveTintColor: CORES.textoSecundario,
+          headerStyle: { backgroundColor: CORES.primaria },
+          headerTintColor: CORES.textoInverso,
         }}
-      />
-      <Tabs.Screen
-        name="Faltas"
-        component={ListaFaltasScreen}
-        options={{
-          title: 'Faltas',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="list-outline" size={size} color={color} />
-          ),
-        }}
-      />
-    </Tabs.Navigator>
+      >
+        <Tabs.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{
+            title: 'Home',
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="home-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="Calendario"
+          component={CalendarioScreen}
+          options={{
+            title: 'Calendário',
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="calendar-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="Semana"
+          component={SemanaScreen}
+          options={{
+            title: 'Semana',
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="grid-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="Materias"
+          component={MateriasScreen}
+          options={{
+            title: 'Matérias',
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="book-outline" size={size} color={color} />
+            ),
+          }}
+        />
+      </Tabs.Navigator>
+    </NavigationContainer>
   );
 }
 
 export default function App() {
   return (
-    <FaltasProvider>
+    <AppProvider>
       <StatusBar style="light" />
-      <NavigationContainer>
-        <Stack.Navigator
-          screenOptions={{
-            headerStyle: { backgroundColor: '#1f6feb' },
-            headerTintColor: '#ffffff',
-          }}
-        >
-          <Stack.Screen
-            name="Principal"
-            component={AbasPrincipais}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="GerenciarFalta"
-            component={GerenciarFaltaScreen}
-            options={{ presentation: 'modal', title: 'Registrar falta' }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </FaltasProvider>
+      <NavegacaoPrincipal />
+    </AppProvider>
   );
 }
-

@@ -1,9 +1,10 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { CORES } from '../util/theme';
 
 export default function LoadingOverlay({ mensagem = 'Carregando...' }) {
   return (
     <View style={styles.container}>
-      <ActivityIndicator size="large" color="#1f6feb" />
+      <ActivityIndicator size="large" color={CORES.primaria} />
       <Text style={styles.texto}>{mensagem}</Text>
     </View>
   );
@@ -15,13 +16,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
-    backgroundColor: '#f6f8fa',
+    backgroundColor: CORES.fundo,
   },
   texto: {
     marginTop: 12,
     fontSize: 15,
-    color: '#444d56',
+    color: CORES.textoSecundario,
     textAlign: 'center',
   },
 });
-
