@@ -3,8 +3,13 @@
 Aplicativo em React Native (Expo Go) para controle estratégico de faltas escolares por slots de aula no dia, saldo pré-registro e áreas de conhecimento.
 
 ## Telas
+<div style="flex-direction:row">
+![pagina 1](images/PAG1.png)
+![pagina 2](images/PAG2.png)
+![pagina 3](images/PAG3.png)
+![pagina 4](images/PAG4.png)
+</div>
 
-*(Adicionar 2 ou 3 prints do app rodando antes da entrega final, pq pra interface ainda vai tempo)*
 
 ## Como rodar
 Antes de rodar: abra `util/http.js` e troque a constante `FIREBASE_URL` pela URL do seu Firebase Realtime Database. 
