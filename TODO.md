@@ -54,9 +54,14 @@
 - [x] **Git:** Commit da Etapa 6 realizado.
 
 ## Etapa 7: Testes de Resiliência, Limpeza e `README.md`
-- [ ] Testar erro de rede trocando temporariamente a URL em `util/http.js` e validar aviso na tela.
-- [ ] Garantir que o Firebase contém apenas dados fictícios de teste.
-- [ ] Capturar 2 ou 3 prints do app rodando no Expo Go.
-- [ ] Redigir `README.md` na raiz seguindo exatamente o modelo exigido (incluindo troca de URL em `util/http.js` e declaração de uso de IA).
-- [ ] Conferir repositório limpo (sem `node_modules/` ou arquivos extras) e postar link no Moodle.
-- [ ] **Git:** Commit final da Etapa 7 realizado.
+- [X] Testar erro de rede trocando temporariamente a URL em `util/http.js` e validar aviso na tela.
+- [X] Garantir que o Firebase contém apenas dados fictícios de teste.
+- [x] Redigir `README.md` na raiz seguindo exatamente o modelo exigido (incluindo troca de URL em `util/http.js` e declaração de uso de IA).
+- [X] Conferir repositório limpo (sem `node_modules/` ou arquivos extras) e postar link no Moodle.
+
+
+## Etapa 8: De-Slopificação (Depois da nota, vem minha sanidade!)
+- [ ] Modularizar arquivos longos (p. ex. `HomeScreen`) em diversos componentes menores (ex: `screens/home/components/`), adicionando-os em uma nova pasta `screens/home/components/`.
+- [ ] Aplicar a estilização definitiva da aplicação, garantindo identidade visual e removendo a "cara de IA" do app.
+- [ ] Fazer uma documentação técnica descente, explicando cada componente em arquivos detalhados 
+- [ ] Deixar o repositório do github com a minha cara assim que o professor avaliar (extra)
