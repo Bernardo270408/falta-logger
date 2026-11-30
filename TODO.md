@@ -30,12 +30,12 @@
 - [ ] **Git:** Commit da Etapa 3 realizado.
 
 ## Etapa 4: Tela "Semana" (Quadro Estilo Trello)
-- [ ] Criar layout de 7 colunas fixas (`Dom`, `Seg`, `Ter`, `Qua`, `Qui`, `Sex`, `Sáb`) sem horários/turnos.
-- [ ] Renderizar cada item de `semana[dia]` como slot individual (permitindo múltiplos cards da mesma matéria).
-- [ ] Implementar reordenação de cards dentro da coluna e persistir via `PUT` em `/semana/{dia}.json`.
-- [ ] Implementar botão `+` na base de cada coluna com modal intermediário *"Usar matéria existente? (Sim / Não)"*.
-- [ ] Fluxo "Sim": selecionar matéria existente e adicionar slot ao final da coluna.
-- [ ] Fluxo "Não": abrir `MateriaModal` e, ao salvar, inserir automaticamente a nova matéria ao final da coluna.
+- [x] Criar layout de 7 colunas fixas (`Dom`, `Seg`, `Ter`, `Qua`, `Qui`, `Sex`, `Sáb`) sem horários/turnos.
+- [x] Renderizar cada item de `semana[dia]` como slot individual (permitindo múltiplos cards da mesma matéria).
+- [x] Implementar reordenação de cards dentro da coluna e persistir via `PUT` em `/semana/{dia}.json`.
+- [x] Implementar botão `+` na base de cada coluna com modal intermediário *"Usar matéria existente? (Sim / Não)"*.
+- [x] Fluxo "Sim": selecionar matéria existente e adicionar slot ao final da coluna.
+- [x] Fluxo "Não": abrir `MateriaModal` e, ao salvar, inserir automaticamente a nova matéria ao final da coluna.
 - [ ] **Git:** Commit da Etapa 4 realizado.
 
 ## Etapa 5: Modal "Faltando dia X" e Tela "Calendário"

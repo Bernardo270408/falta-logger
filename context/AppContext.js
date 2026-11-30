@@ -82,6 +82,9 @@ const AppContext = createContext({
   adicionarMateria: async () => {},
   editarMateria: async () => {},
   excluirMateria: async () => {},
+  adicionarSlot: async () => {},
+  removerSlot: async () => {},
+  reordenarSlots: async () => {},
 });
 
 function normalizarSemana(dadosSemana) {
@@ -234,6 +237,54 @@ export function AppProvider({ children }) {
     }
   }
 
+  // ── Actions de Slots da Semana ────────────────────────────────────────────
+
+  /**
+   * Adiciona um slot (materiaId) ao final da lista de um dia e persiste via PUT.
+   * @param {string} dia - chave do dia (dom, seg, ..., sab)
+   * @param {string} materiaId - id da matéria a inserir
+   */
+  async function adicionarSlot(dia, materiaId) {
+    const slotsAtuais = semana[dia] || [];
+    const novosSlots = [...slotsAtuais, materiaId];
+    await atualizarDiaSemana(dia, novosSlots);
+    setSemana((prev) => ({ ...prev, [dia]: novosSlots }));
+  }
+
+  /**
+   * Remove o slot no índice fornecido e persiste via PUT.
+   * @param {string} dia
+   * @param {number} index - índice do slot a remover
+   */
+  async function removerSlot(dia, index) {
+    const slotsAtuais = semana[dia] || [];
+    const novosSlots = slotsAtuais.filter((_, i) => i !== index);
+    await atualizarDiaSemana(dia, novosSlots);
+    setSemana((prev) => ({ ...prev, [dia]: novosSlots }));
+  }
+
+  /**
+   * Move o slot de `deIndex` para `paraIndex` dentro do mesmo dia e persiste via PUT.
+   * @param {string} dia
+   * @param {number} deIndex
+   * @param {number} paraIndex
+   */
+  async function reordenarSlots(dia, deIndex, paraIndex) {
+    const slotsAtuais = [...(semana[dia] || [])];
+    if (
+      paraIndex < 0 ||
+      paraIndex >= slotsAtuais.length ||
+      deIndex < 0 ||
+      deIndex >= slotsAtuais.length
+    ) {
+      return;
+    }
+    const [item] = slotsAtuais.splice(deIndex, 1);
+    slotsAtuais.splice(paraIndex, 0, item);
+    await atualizarDiaSemana(dia, slotsAtuais);
+    setSemana((prev) => ({ ...prev, [dia]: slotsAtuais }));
+  }
+
   // ── Valor do contexto ──────────────────────────────────────────────────────
 
   const valor = {
@@ -247,6 +298,9 @@ export function AppProvider({ children }) {
     adicionarMateria,
     editarMateria,
     excluirMateria,
+    adicionarSlot,
+    removerSlot,
+    reordenarSlots,
   };
 
   return <AppContext.Provider value={valor}>{children}</AppContext.Provider>;
