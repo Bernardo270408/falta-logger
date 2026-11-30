@@ -61,7 +61,7 @@
 
 
 ## Etapa 8: De-Slopificação (Depois da nota, vem minha sanidade!)
-- [ ] Modularizar arquivos longos (p. ex. `HomeScreen`) em diversos componentes menores (ex: `screens/home/components/`), adicionando-os em uma nova pasta `screens/home/components/`.
+- [X] Modularizar arquivos longos (p. ex. `HomeScreen`) em diversos componentes menores (ex: `screens/home/components/`), adicionando-os em uma nova pasta `screens/home/components/`.
 - [ ] Aplicar a estilização definitiva da aplicação, garantindo identidade visual e removendo a "cara de IA" do app.
 - [ ] Fazer uma documentação técnica descente, explicando cada componente em arquivos detalhados 
 - [ ] Deixar o repositório do github com a minha cara assim que o professor avaliar (extra)
