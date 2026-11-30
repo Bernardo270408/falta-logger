@@ -39,12 +39,12 @@
 - [ ] **Git:** Commit da Etapa 4 realizado.
 
 ## Etapa 5: Modal "Faltando dia X" e Tela "Calendário"
-- [ ] Criar `FaltasModal` carregando os slots de `semana[diaSemana]` da data selecionada como checkboxes individuais.
-- [ ] Configurar comportamento padrão: todos os slots marcados em dias sem registro; carregar estado salvo em dias já registrados.
-- [ ] Persistir faltas via `PUT` em `/faltas/{data}.json` e executar `DELETE` caso todos os checkboxes sejam desmarcados.
-- [ ] Criar `CalendarioScreen` com grade mensal e código de cores (escuro/bloqueado antes de `dataInstalacao`, neutro, alerta/parcial, crítico/completo e destaque em Hoje).
-- [ ] Habilitar toque apenas em dias $\ge$ `dataInstalacao` que possuam aulas na grade semanal.
-- [ ] **Git:** Commit da Etapa 5 realizado.
+- [x] Criar `FaltasModal` carregando os slots de `semana[diaSemana]` da data selecionada como checkboxes individuais.
+- [x] Configurar comportamento padrão: todos os slots marcados em dias sem registro; carregar estado salvo em dias já registrados.
+- [x] Persistir faltas via `PUT` em `/faltas/{data}.json` e executar `DELETE` caso todos os checkboxes sejam desmarcados.
+- [x] Criar `CalendarioScreen` com grade mensal e código de cores (escuro/bloqueado antes de `dataInstalacao`, neutro, alerta/parcial, crítico/completo e destaque em Hoje).
+- [x] Habilitar toque apenas em dias $\ge$ `dataInstalacao` que possuam aulas na grade semanal.
+- [x] **Git:** Commit da Etapa 5 realizado.
 
 ## Etapa 6: Tela "Home" (Painel Principal, Ação Rápida e Gráficos)
 - [ ] Criar card *"Aulas de Hoje"* listando slots de `semana[diaDeHoje]`, cor de consumo e selo *"falta registrada"*.

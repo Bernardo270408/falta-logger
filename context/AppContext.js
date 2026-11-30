@@ -1,13 +1,15 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { obterDataLocalHoje } from '../util/date';
+import { obterChaveDiaSemana, obterDataLocalHoje } from '../util/date';
 import {
   atualizarDiaSemana,
   atualizarMateria,
   buscarDadosIniciais,
   criarMateria,
+  removerFaltaDia,
   removerFaltasDaMateria,
   removerMateria,
   salvarDataInstalacao,
+  salvarFaltaDia,
 } from '../util/http';
 import { CORES } from '../util/theme';
 
@@ -69,6 +71,35 @@ export function corConsumo(materia, materiaId, faltas) {
   return CORES.normal;
 }
 
+/**
+ * Calcula o status de um dia no calendário:
+ * - 'bloqueado': anterior a config.dataInstalacao
+ * - 'sem_aula': >= dataInstalacao, mas sem slots cadastrados na semana
+ * - 'neutro': >= dataInstalacao, com aulas e 0 faltas registradas
+ * - 'alerta': >= dataInstalacao, com aulas e faltas < total de slots
+ * - 'critico': >= dataInstalacao, com aulas e faltas >= total de slots
+ */
+export function statusDiaCalendario(dataISO, config, semana, faltas) {
+  if (config?.dataInstalacao && dataISO < config.dataInstalacao) {
+    return 'bloqueado';
+  }
+
+  const chaveDia = obterChaveDiaSemana(dataISO);
+  const slotsDia = (chaveDia && semana?.[chaveDia]) || [];
+  const totalSlots = slotsDia.length;
+
+  if (totalSlots === 0) {
+    return 'sem_aula';
+  }
+
+  const registros = faltas?.[dataISO]?.registros || [];
+  const qtdFaltas = registros.length;
+
+  if (qtdFaltas === 0) return 'neutro';
+  if (qtdFaltas >= totalSlots) return 'critico';
+  return 'alerta';
+}
+
 // ─── Context ──────────────────────────────────────────────────────────────────
 
 const AppContext = createContext({
@@ -85,6 +116,7 @@ const AppContext = createContext({
   adicionarSlot: async () => {},
   removerSlot: async () => {},
   reordenarSlots: async () => {},
+  salvarFaltasDoDia: async () => {},
 });
 
 function normalizarSemana(dadosSemana) {
@@ -285,6 +317,35 @@ export function AppProvider({ children }) {
     setSemana((prev) => ({ ...prev, [dia]: slotsAtuais }));
   }
 
+  // ── Actions de Faltas ──────────────────────────────────────────────────────
+
+  /**
+   * Salva ou remove o registro de faltas de uma data específica.
+   * Se `registros` estiver vazio, executa DELETE em /faltas/{data}.json;
+   * caso contrário, executa PUT com { motivo, registros }.
+   * @param {string} data - YYYY-MM-DD
+   * @param {Array<{slotIndex: number, materiaId: string}>} registros
+   * @param {string} motivo
+   */
+  async function salvarFaltasDoDia(data, registros, motivo = '') {
+    if (!registros || registros.length === 0) {
+      await removerFaltaDia(data);
+      setFaltas((prev) => {
+        const novo = { ...prev };
+        delete novo[data];
+        return novo;
+      });
+      return;
+    }
+
+    const payload = {
+      motivo: (motivo || '').trim(),
+      registros,
+    };
+    await salvarFaltaDia(data, payload);
+    setFaltas((prev) => ({ ...prev, [data]: payload }));
+  }
+
   // ── Valor do contexto ──────────────────────────────────────────────────────
 
   const valor = {
@@ -301,6 +362,7 @@ export function AppProvider({ children }) {
     adicionarSlot,
     removerSlot,
     reordenarSlots,
+    salvarFaltasDoDia,
   };
 
   return <AppContext.Provider value={valor}>{children}</AppContext.Provider>;
