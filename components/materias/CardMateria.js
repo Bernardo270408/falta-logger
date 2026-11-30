@@ -36,7 +36,12 @@ export default function CardMateria({ id, materia, faltas, onEditar }) {
       </View>
 
       <Pressable
-        style={styles.botaoEditar}
+        accessibilityRole="button"
+        accessibilityLabel={`Editar matéria ${materia.nome}`}
+        style={({ pressed }) => [
+          styles.botaoEditar,
+          pressed && styles.botaoEditarPressed,
+        ]}
         onPress={() => onEditar({ id, ...materia })}
         hitSlop={8}
       >

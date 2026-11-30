@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native';
 import FaltasModal from '../components/faltas/FaltasModal';
 import AulasHojeCard from '../components/home/AulasHojeCard';
@@ -7,6 +8,7 @@ import { styles } from '../styles/HomeScreen.styles';
 import { useHomeResumo } from '../hooks/useHomeResumo';
 
 export default function HomeScreen() {
+  const navigation = useNavigation();
   const {
     hoje,
     nomeDiaHoje,
@@ -31,9 +33,13 @@ export default function HomeScreen() {
         slotsHoje={slotsHoje}
         temFaltaHoje={temFaltaHoje}
         onAbrirModal={abrirModalFaltas}
+        onAbrirSemana={() => navigation.navigate('Semana')}
       />
 
-      <FrequenciaGeralCard resumo={resumo} />
+      <FrequenciaGeralCard
+        resumo={resumo}
+        onAdicionarMateria={() => navigation.navigate('Materias')}
+      />
 
       <ConsumoPorAreaCard listaAreas={resumo.listaAreas} />
 

@@ -13,7 +13,12 @@ export default function CalendarioNavegacao({
 }) {
     return (
         <View style={styles.navegacaoMes}>
-            <Pressable onPress={onAnterior} hitSlop={8} style={styles.botaoMes}>
+            <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Mês anterior"
+                onPress={onAnterior}
+                style={styles.botaoMes}
+            >
                 <Ionicons name="chevron-back" size={22} color={CORES.texto} />
             </Pressable>
 
@@ -22,13 +27,22 @@ export default function CalendarioNavegacao({
                     {NOMES_MESES[mesVisivel.mes]} {mesVisivel.ano}
                 </Text>
                 {!estaNoMesAtual && (
-                    <Pressable onPress={onIrParaHoje} style={styles.chipHoje}>
+                    <Pressable
+                        accessibilityRole="button"
+                        onPress={onIrParaHoje}
+                        style={styles.chipHoje}
+                    >
                         <Text style={styles.chipHojeTexto}>Ir para hoje</Text>
                     </Pressable>
                 )}
             </View>
 
-            <Pressable onPress={onProximo} hitSlop={8} style={styles.botaoMes}>
+            <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Próximo mês"
+                onPress={onProximo}
+                style={styles.botaoMes}
+            >
                 <Ionicons name="chevron-forward" size={22} color={CORES.texto} />
             </Pressable>
         </View>

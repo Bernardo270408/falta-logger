@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { CORES } from '../../util/theme';
+import { CORES, ESPACAMENTO, RAIOS, TIPOGRAFIA } from '../../util/theme';
 
 export default function FormCampo({
   label,
@@ -13,7 +14,10 @@ export default function FormCampo({
   multiline = false,
   maxLength,
   estiloInput,
+  accessibilityHint,
 }) {
+  const [focado, setFocado] = useState(false);
+
   return (
     <View style={styles.campo}>
       <Text style={styles.campoLabel}>{label}</Text>
@@ -22,13 +26,19 @@ export default function FormCampo({
           styles.campoInput,
           multiline && styles.campoMultiline,
           estiloInput,
+          focado && styles.campoInputFocado,
           erro ? styles.campoInputErro : null,
           desabilitado ? styles.desabilitadoInput : null,
         ]}
+        accessibilityLabel={label}
+        accessibilityHint={accessibilityHint}
+        accessibilityState={{ disabled: desabilitado }}
         value={valor}
         onChangeText={onMudar}
+        onFocus={() => setFocado(true)}
+        onBlur={() => setFocado(false)}
         placeholder={placeholder}
-        placeholderTextColor={CORES.borda}
+        placeholderTextColor={CORES.textoSecundario}
         keyboardType={teclado}
         editable={!desabilitado}
         multiline={multiline}
@@ -36,33 +46,42 @@ export default function FormCampo({
         autoCapitalize={teclado === 'default' ? 'sentences' : 'none'}
       />
       {dica && !erro ? <Text style={styles.campoDica}>{dica}</Text> : null}
-      {erro ? <Text style={styles.campoErro}>{erro}</Text> : null}
+      {erro ? (
+        <Text accessibilityRole="alert" style={styles.campoErro}>
+          {erro}
+        </Text>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   campo: {
-    marginBottom: 16,
+    marginBottom: ESPACAMENTO.md,
   },
   campoLabel: {
-    fontSize: 13,
+    ...TIPOGRAFIA.auxiliar,
     fontWeight: '600',
     color: CORES.texto,
-    marginBottom: 6,
+    marginBottom: ESPACAMENTO.xxs,
   },
   campoInput: {
+    minHeight: 48,
     borderWidth: 1,
     borderColor: CORES.borda,
-    borderRadius: 8,
-    paddingHorizontal: 12,
+    borderRadius: RAIOS.sm,
+    paddingHorizontal: ESPACAMENTO.sm,
     paddingVertical: 10,
-    fontSize: 15,
+    ...TIPOGRAFIA.auxiliar,
     color: CORES.texto,
-    backgroundColor: CORES.fundo,
+    backgroundColor: CORES.superficie,
+  },
+  campoInputFocado: {
+    borderColor: CORES.primaria,
+    borderWidth: 2,
   },
   campoMultiline: {
-    minHeight: 68,
+    minHeight: 96,
     textAlignVertical: 'top',
   },
   campoInputErro: {
@@ -70,16 +89,17 @@ const styles = StyleSheet.create({
     backgroundColor: CORES.erroFundo,
   },
   campoErro: {
-    fontSize: 12,
+    ...TIPOGRAFIA.legenda,
     color: CORES.critico,
-    marginTop: 4,
+    marginTop: ESPACAMENTO.xxs,
   },
   campoDica: {
-    fontSize: 11,
+    ...TIPOGRAFIA.legenda,
     color: CORES.textoSecundario,
-    marginTop: 3,
+    marginTop: ESPACAMENTO.xxs,
   },
   desabilitadoInput: {
-    opacity: 0.7,
+    backgroundColor: CORES.fundo,
+    opacity: 0.8,
   },
 });

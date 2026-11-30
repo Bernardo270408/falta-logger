@@ -25,7 +25,12 @@ export default function ModalSelecionarMateria({
                 <View style={[styles.modalCaixa, styles.modalCaixaLarga]}>
                     <View style={styles.modalCabecalho}>
                         <Text style={styles.modalTitulo}>Selecionar Matéria</Text>
-                        <Pressable onPress={onFechar} hitSlop={8}>
+                        <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel="Fechar seleção de matéria"
+                            onPress={onFechar}
+                            style={styles.modalFechar}
+                        >
                             <Ionicons name="close" size={22} color={CORES.textoSecundario} />
                         </Pressable>
                     </View>
@@ -53,6 +58,8 @@ export default function ModalSelecionarMateria({
 
                                 return (
                                     <Pressable
+                                        accessibilityRole="button"
+                                        accessibilityLabel={`Adicionar ${materia.nome} à grade`}
                                         style={({ pressed }) => [
                                             styles.seletorItem,
                                             pressed && styles.seletorItemPressed,

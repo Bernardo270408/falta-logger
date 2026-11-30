@@ -1,6 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Pressable, ScrollView, Text, View } from 'react-native';
-import { CORES } from '../../util/theme';
+import { ScrollView, Text, View } from 'react-native';
+import AppButton from '../ui/AppButton';
 import { styles } from '../../styles/SemanaScreen.styles';
 import SlotAulaCard from './SlotAulaCard';
 
@@ -30,7 +29,7 @@ export default function ColunaSemana({
                 nestedScrollEnabled
             >
                 {slots.length === 0 && (
-                    <Text style={styles.colunaVazia}>Sem aulas</Text>
+                    <Text style={styles.colunaVazia}>Adicione a primeira aula</Text>
                 )}
                 {slots.map((materiaId, index) => (
                     <SlotAulaCard
@@ -48,13 +47,14 @@ export default function ColunaSemana({
                 ))}
             </ScrollView>
 
-            <Pressable
-                style={[styles.colunaBotaoAdd, salvando && styles.desabilitado]}
+            <AppButton
+                title={salvando ? 'Salvando...' : 'Adicionar aula'}
+                iconName="add"
+                variant="ghost"
                 onPress={() => onAddSlot(chave)}
-                disabled={salvando}
-            >
-                <Ionicons name="add" size={18} color={CORES.primaria} />
-            </Pressable>
+                loading={salvando}
+                style={styles.colunaBotaoAdd}
+            />
         </View>
     );
 }

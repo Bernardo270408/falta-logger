@@ -1,5 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View } from 'react-native';
+import AppButton from '../ui/AppButton';
+import SurfaceCard from '../ui/SurfaceCard';
 import { CORES } from '../../util/theme';
 import { styles } from '../../styles/HomeScreen.styles';
 
@@ -9,9 +11,10 @@ export default function AulasHojeCard({
     slotsHoje,
     temFaltaHoje,
     onAbrirModal,
+    onAbrirSemana,
 }) {
     return (
-        <View style={styles.cardSecao}>
+        <SurfaceCard>
             <View style={styles.secaoCabecalho}>
                 <Text style={styles.secaoTitulo}>Aulas de Hoje</Text>
                 <Text style={styles.secaoSubtitulo}>
@@ -23,8 +26,15 @@ export default function AulasHojeCard({
                 <View style={styles.vazioBox}>
                     <Ionicons name="calendar-outline" size={28} color={CORES.borda} />
                     <Text style={styles.vazioTexto}>
-                        Nenhuma aula cadastrada para hoje.
+                        Nenhuma aula na sua grade para hoje.
                     </Text>
+                    <AppButton
+                        title="Organizar grade semanal"
+                        iconName="calendar-outline"
+                        variant="secondary"
+                        onPress={onAbrirSemana}
+                        style={styles.vazioAcao}
+                    />
                 </View>
             ) : (
                 <View style={styles.listaSlots}>
@@ -66,23 +76,14 @@ export default function AulasHojeCard({
             )}
 
             {slotsHoje.length > 0 && (
-                <Pressable
-                    style={[
-                        styles.botaoAcao,
-                        temFaltaHoje ? styles.botaoEditar : styles.botaoFaltar,
-                    ]}
+                <AppButton
+                    title={temFaltaHoje ? 'Editar registro de hoje' : 'Registrar falta'}
+                    iconName={temFaltaHoje ? 'create-outline' : 'hand-left-outline'}
+                    variant={temFaltaHoje ? 'warning' : 'primary'}
                     onPress={onAbrirModal}
-                >
-                    <Ionicons
-                        name={temFaltaHoje ? 'create-outline' : 'hand-left-outline'}
-                        size={18}
-                        color={CORES.textoInverso}
-                    />
-                    <Text style={styles.botaoAcaoTexto}>
-                        {temFaltaHoje ? 'Editar Dia' : 'Faltar Hoje'}
-                    </Text>
-                </Pressable>
+                    style={styles.botaoAcao}
+                />
             )}
-        </View>
+        </SurfaceCard>
     );
 }

@@ -17,7 +17,7 @@ function NavegacaoPrincipal() {
   const { isLoading, error, carregarDados } = useApp();
 
   if (isLoading) {
-    return <LoadingOverlay mensagem="Carregando dados do Firebase..." />;
+    return <LoadingOverlay mensagem="Carregando suas informações..." />;
   }
 
   if (error) {
@@ -30,15 +30,31 @@ function NavegacaoPrincipal() {
         screenOptions={{
           tabBarActiveTintColor: CORES.primaria,
           tabBarInactiveTintColor: CORES.textoSecundario,
-          headerStyle: { backgroundColor: CORES.primaria },
-          headerTintColor: CORES.textoInverso,
+          tabBarStyle: {
+            backgroundColor: CORES.superficie,
+            borderTopColor: CORES.borda,
+            paddingTop: 6,
+          },
+          tabBarLabelStyle: {
+            fontSize: 12,
+            fontWeight: '600',
+          },
+          headerStyle: { backgroundColor: CORES.superficie },
+          headerTintColor: CORES.texto,
+          headerTitleStyle: {
+            fontSize: 20,
+            fontWeight: '700',
+          },
+          headerShadowVisible: false,
+          sceneStyle: { backgroundColor: CORES.fundo },
         }}
       >
         <Tabs.Screen
           name="Home"
           component={HomeScreen}
           options={{
-            title: 'Home',
+            title: 'Resumo',
+            tabBarLabel: 'Início',
             tabBarIcon: ({ color, size }) => (
               <Ionicons name="home-outline" size={size} color={color} />
             ),
@@ -82,7 +98,7 @@ function NavegacaoPrincipal() {
 export default function App() {
   return (
     <AppProvider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <NavegacaoPrincipal />
     </AppProvider>
   );

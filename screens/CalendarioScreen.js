@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   Text,
   View,
@@ -11,12 +11,14 @@ import CalendarioGrade from '../components/calendario/CalendarioGrade';
 import CalendarioLegenda from '../components/calendario/CalendarioLegenda';
 import CalendarioNavegacao from '../components/calendario/CalendarioNavegacao';
 import FaltasModal from '../components/faltas/FaltasModal';
+import AppButton from '../components/ui/AppButton';
 import { styles } from '../styles/CalendarioScreen.styles';
 import { useApp } from '../context/AppContext';
 import { useCalendarioMes } from '../hooks/useCalendarioMes';
 import { CORES } from '../util/theme';
 
 export default function CalendarioScreen() {
+  const navigation = useNavigation();
   const { config, semana, faltas, isLoading, error, carregarDados } = useApp();
   const {
     hojeISO,
@@ -29,6 +31,9 @@ export default function CalendarioScreen() {
   } = useCalendarioMes();
 
   const [dataSelecionada, setDataSelecionada] = useState(null);
+  const semAulasSemana = Object.values(semana || {}).every(
+    (slots) => !Array.isArray(slots) || slots.length === 0
+  );
 
   if (isLoading && !config?.dataInstalacao) {
     return (
@@ -45,9 +50,12 @@ export default function CalendarioScreen() {
         <Ionicons name="cloud-offline-outline" size={40} color={CORES.critico} />
         <Text style={styles.erroTitulo}>Erro ao carregar dados</Text>
         <Text style={styles.estadoTexto}>{error}</Text>
-        <Pressable onPress={carregarDados} style={styles.botaoRecarregar}>
-          <Text style={styles.botaoRecarregarTexto}>Tentar novamente</Text>
-        </Pressable>
+        <AppButton
+          title="Tentar novamente"
+          iconName="refresh-outline"
+          onPress={carregarDados}
+          style={styles.botaoRecarregar}
+        />
       </View>
     );
   }
@@ -65,6 +73,21 @@ export default function CalendarioScreen() {
         onProximo={irParaProximoMes}
         onIrParaHoje={irParaHoje}
       />
+
+      {semAulasSemana ? (
+        <View style={styles.estadoGrade}>
+          <Text style={styles.estadoGradeTitulo}>Sua grade ainda está vazia</Text>
+          <Text style={styles.estadoGradeTexto}>
+            Adicione suas aulas semanais para habilitar o registro de faltas no calendário.
+          </Text>
+          <AppButton
+            title="Configurar grade semanal"
+            iconName="grid-outline"
+            variant="secondary"
+            onPress={() => navigation.navigate('Semana')}
+          />
+        </View>
+      ) : null}
 
       <CalendarioGrade
         semanas={semanas}

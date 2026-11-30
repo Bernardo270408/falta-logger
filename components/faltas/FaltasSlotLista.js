@@ -29,6 +29,9 @@ export default function FaltasSlotLista({
         return (
           <Pressable
             key={`${slotIndex}-${materiaId}`}
+            accessibilityRole="checkbox"
+            accessibilityLabel={`${materia?.nome || 'Matéria removida'}, aula ${slotIndex + 1}`}
+            accessibilityState={{ checked: marcado, disabled: desabilitado }}
             onPress={() => onAlternar(slotIndex)}
             disabled={desabilitado}
             style={[styles.slotItem, marcado && styles.slotItemMarcado]}

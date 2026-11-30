@@ -27,6 +27,8 @@ export default function SlotAulaCard({
                     [matéria removida]
                 </Text>
                 <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Remover matéria excluída da grade"
                     onPress={onRemover}
                     hitSlop={6}
                     disabled={desabilitado}
@@ -60,6 +62,8 @@ export default function SlotAulaCard({
 
             <View style={styles.cardControles}>
                 <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Mover ${materia.nome} para cima`}
                     onPress={onSubir}
                     hitSlop={6}
                     disabled={desabilitado || noTopo}
@@ -67,12 +71,14 @@ export default function SlotAulaCard({
                 >
                     <Ionicons
                         name="chevron-up"
-                        size={14}
+                        size={18}
                         color={noTopo ? CORES.borda : CORES.textoSecundario}
                     />
                 </Pressable>
 
                 <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Mover ${materia.nome} para baixo`}
                     onPress={onDescer}
                     hitSlop={6}
                     disabled={desabilitado || naBase}
@@ -80,18 +86,20 @@ export default function SlotAulaCard({
                 >
                     <Ionicons
                         name="chevron-down"
-                        size={14}
+                        size={18}
                         color={naBase ? CORES.borda : CORES.textoSecundario}
                     />
                 </Pressable>
 
                 <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Remover ${materia.nome} da grade`}
                     onPress={onRemover}
                     hitSlop={6}
                     disabled={desabilitado}
                     style={styles.cardBotaoRemover}
                 >
-                    <Ionicons name="close" size={14} color={CORES.textoSecundario} />
+                    <Ionicons name="close" size={18} color={CORES.textoSecundario} />
                 </Pressable>
             </View>
         </View>

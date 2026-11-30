@@ -1,21 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   Text,
   View,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFaltasDiaForm } from '../../hooks/useFaltasDiaForm';
 import { CORES } from '../../util/theme';
 import { styles } from '../../styles/FaltasModal.styles';
 import FaltasSlotLista from './FaltasSlotLista';
 import FormCampo from '../ui/FormCampo';
+import AppButton from '../ui/AppButton';
 
 export default function FaltasModal({ visivel, data, onFechar }) {
+  const insets = useSafeAreaInsets();
   const {
     materias,
     slots,
@@ -46,7 +48,12 @@ export default function FaltasModal({ visivel, data, onFechar }) {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.overlay}
       >
-        <View style={styles.container}>
+        <View
+          style={[
+            styles.container,
+            { paddingBottom: Math.max(insets.bottom, 24) },
+          ]}
+        >
           <View style={styles.cabecalho}>
             <View style={styles.tituloGrupo}>
               <Text style={styles.titulo}>Faltando dia {dataFormatada}</Text>
@@ -118,32 +125,21 @@ export default function FaltasModal({ visivel, data, onFechar }) {
           </ScrollView>
 
           <View style={styles.rodape}>
-            <Pressable
+            <AppButton
+              title="Cancelar"
+              variant="secondary"
               onPress={onFechar}
               disabled={salvando}
               style={[styles.botao, styles.botaoCancelar]}
-            >
-              <Text style={styles.botaoCancelarTexto}>Cancelar</Text>
-            </Pressable>
-
-            <Pressable
+            />
+            <AppButton
+              title={limparDia ? 'Limpar dia' : 'Confirmar'}
+              variant={limparDia ? 'danger' : 'primary'}
+              loading={salvando}
               onPress={confirmar}
               disabled={salvando || totalSlots === 0}
-              style={[
-                styles.botao,
-                styles.botaoConfirmar,
-                limparDia && styles.botaoRemover,
-                (salvando || totalSlots === 0) && styles.botaoDesabilitado,
-              ]}
-            >
-              {salvando ? (
-                <ActivityIndicator size="small" color={CORES.textoInverso} />
-              ) : (
-                <Text style={styles.botaoConfirmarTexto}>
-                  {limparDia ? 'Limpar Dia' : 'Confirmar'}
-                </Text>
-              )}
-            </Pressable>
+              style={styles.botao}
+            />
           </View>
         </View>
       </KeyboardAvoidingView>

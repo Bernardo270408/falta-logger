@@ -38,10 +38,14 @@ export default function CalendarioGrade({
                         return (
                             <View key={dataISO} style={styles.celulaWrapper}>
                                 <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityLabel={`Dia ${dia}${status === 'bloqueado' ? ', anterior ao início do app' : ''}`}
+                                    accessibilityState={{ disabled: !tocavel }}
                                     onPress={() => {
                                         if (tocavel) onSelecionarData(dataISO);
                                     }}
                                     disabled={!tocavel}
+                                    hitSlop={4}
                                     style={[
                                         styles.diaBotao,
                                         {

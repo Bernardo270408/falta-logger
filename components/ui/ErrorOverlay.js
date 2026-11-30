@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import AppButton from './AppButton';
 import { CORES } from '../../util/theme';
 
 export default function ErrorOverlay({ mensagem, aoTentarNovamente }) {
@@ -6,11 +7,14 @@ export default function ErrorOverlay({ mensagem, aoTentarNovamente }) {
     <View style={styles.container}>
       <Text style={styles.titulo}>Erro ao conectar com o servidor</Text>
       <Text style={styles.mensagem}>{mensagem}</Text>
-      {aoTentarNovamente && (
-        <Pressable style={styles.botao} onPress={aoTentarNovamente}>
-          <Text style={styles.textoBotao}>Tentar novamente</Text>
-        </Pressable>
-      )}
+      {aoTentarNovamente ? (
+        <AppButton
+          title="Tentar novamente"
+          iconName="refresh-outline"
+          onPress={aoTentarNovamente}
+          style={styles.botao}
+        />
+      ) : null}
     </View>
   );
 }
@@ -24,27 +28,20 @@ const styles = StyleSheet.create({
     backgroundColor: CORES.fundo,
   },
   titulo: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
     color: CORES.critico,
-    marginBottom: 8,
+    marginBottom: 12,
     textAlign: 'center',
   },
   mensagem: {
-    fontSize: 14,
+    fontSize: 15,
     color: CORES.textoSecundario,
     textAlign: 'center',
     marginBottom: 18,
+    lineHeight: 22,
   },
   botao: {
-    backgroundColor: CORES.primaria,
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-    borderRadius: 6,
-  },
-  textoBotao: {
-    color: CORES.textoInverso,
-    fontWeight: '600',
-    fontSize: 14,
+    minWidth: 180,
   },
 });

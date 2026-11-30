@@ -23,7 +23,7 @@ export const ESTILOS_STATUS_CALENDARIO = {
   },
   alerta: {
     fundo: CORES.alerta,
-    texto: CORES.textoInverso,
+    texto: CORES.texto,
     opacidade: 1,
   },
   critico: {

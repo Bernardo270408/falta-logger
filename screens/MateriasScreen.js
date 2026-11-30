@@ -38,7 +38,15 @@ export default function MateriasScreen() {
             )}
           />
 
-          <Pressable style={styles.fab} onPress={abrirCriacao}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Adicionar matéria"
+            style={({ pressed }) => [
+              styles.fab,
+              pressed && styles.fabPressed,
+            ]}
+            onPress={abrirCriacao}
+          >
             <Ionicons name="add" size={28} color={CORES.textoInverso} />
           </Pressable>
         </>

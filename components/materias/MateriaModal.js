@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useMateriaForm } from '../../hooks/useMateriaForm';
 import { CORES } from '../../util/theme';
 import AreaSugestoes from './AreaSugestoes';
@@ -21,6 +22,7 @@ export default function MateriaModal({
   onFechar,
   onSalvar,
 }) {
+  const insets = useSafeAreaInsets();
   const {
     modoEdicao,
     form,
@@ -43,12 +45,24 @@ export default function MateriaModal({
         style={styles.overlay}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <View style={styles.sheet}>
+        <View
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 16) },
+          ]}
+        >
           <View style={styles.cabecalho}>
             <Text style={styles.cabecalhoTitulo}>
               {modoEdicao ? 'Editar Matéria' : 'Nova Matéria'}
             </Text>
-            <Pressable onPress={onFechar} hitSlop={8} disabled={ocupado}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Fechar formulário de matéria"
+              style={styles.botaoFechar}
+              onPress={onFechar}
+              hitSlop={8}
+              disabled={ocupado}
+            >
               <Ionicons name="close" size={24} color={CORES.textoSecundario} />
             </Pressable>
           </View>

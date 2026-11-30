@@ -7,7 +7,7 @@ import { CORES } from './theme';
 
 export function corPorRazao(razao) {
   if (razao >= 0.75) return CORES.critico;
-  if (razao >= 0.5) return CORES.alerta;
+  if (razao >= 0.5) return CORES.alertaTexto;
   return CORES.normal;
 }
 

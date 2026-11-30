@@ -1,5 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { CORES } from '../util/theme';
+import {
+  CORES,
+  ESPACAMENTO,
+  RAIOS,
+  TIPOGRAFIA,
+} from '../util/theme';
 
 export const styles = StyleSheet.create({
   scroll: {
@@ -7,56 +12,58 @@ export const styles = StyleSheet.create({
     backgroundColor: CORES.fundo,
   },
   container: {
-    padding: 16,
-    gap: 14,
-  },
-  cardSecao: {
-    backgroundColor: CORES.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: CORES.borda,
-    padding: 16,
+    padding: ESPACAMENTO.md,
+    paddingBottom: ESPACAMENTO.xl,
+    gap: ESPACAMENTO.md,
   },
   secaoCabecalho: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: ESPACAMENTO.sm,
   },
   secaoTitulo: {
-    fontSize: 16,
+    ...TIPOGRAFIA.subtitulo,
     fontWeight: '700',
     color: CORES.texto,
   },
   tituloComMargem: {
-    marginBottom: 12,
+    marginBottom: ESPACAMENTO.sm,
   },
   secaoSubtitulo: {
-    fontSize: 13,
+    ...TIPOGRAFIA.legenda,
     color: CORES.textoSecundario,
     fontWeight: '500',
   },
   vazioBox: {
     alignItems: 'center',
-    paddingVertical: 16,
-    gap: 6,
+    paddingVertical: ESPACAMENTO.md,
+    gap: ESPACAMENTO.xs,
   },
   vazioTexto: {
-    fontSize: 13,
+    ...TIPOGRAFIA.auxiliar,
     color: CORES.textoSecundario,
     textAlign: 'center',
+    lineHeight: 20,
+  },
+  vazioAcao: {
+    alignSelf: 'stretch',
+    marginTop: ESPACAMENTO.xs,
+  },
+  botaoCadastrar: {
+    marginTop: ESPACAMENTO.md,
   },
   listaSlots: {
-    gap: 8,
+    gap: ESPACAMENTO.xs,
   },
   slotItem: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: CORES.fundo,
-    borderRadius: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    gap: 10,
+    borderRadius: RAIOS.sm,
+    paddingVertical: ESPACAMENTO.sm,
+    paddingHorizontal: ESPACAMENTO.sm,
+    gap: ESPACAMENTO.sm,
   },
   slotIndicador: {
     width: 6,
@@ -67,70 +74,86 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   slotNome: {
-    fontSize: 14,
+    ...TIPOGRAFIA.auxiliar,
     fontWeight: '600',
     color: CORES.texto,
   },
   slotMeta: {
-    fontSize: 12,
+    ...TIPOGRAFIA.legenda,
     color: CORES.textoSecundario,
     marginTop: 1,
   },
   seloFalta: {
     backgroundColor: CORES.critico + '1A',
-    paddingHorizontal: 8,
+    paddingHorizontal: ESPACAMENTO.xs,
     paddingVertical: 3,
-    borderRadius: 6,
+    borderRadius: RAIOS.sm,
   },
   seloFaltaTexto: {
-    fontSize: 11,
+    ...TIPOGRAFIA.legenda,
     fontWeight: '600',
     color: CORES.critico,
   },
   botaoAcao: {
-    marginTop: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 12,
-    borderRadius: 8,
-  },
-  botaoFaltar: {
-    backgroundColor: CORES.primaria,
-  },
-  botaoEditar: {
-    backgroundColor: CORES.alerta,
+    alignSelf: 'flex-end',
+    minWidth: 160,
+    marginTop: ESPACAMENTO.sm,
   },
   botaoAcaoTexto: {
-    fontSize: 15,
+    ...TIPOGRAFIA.auxiliar,
     fontWeight: '700',
     color: CORES.textoInverso,
   },
   frequenciaValor: {
-    fontSize: 20,
+    ...TIPOGRAFIA.destaque,
     fontWeight: '800',
+  },
+  frequenciaConteudo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACAMENTO.md,
+  },
+  frequenciaResumo: {
+    flex: 1,
+    gap: ESPACAMENTO.xxs,
   },
   barraTrilho: {
     height: 8,
-    borderRadius: 4,
+    borderRadius: RAIOS.pill,
     backgroundColor: CORES.neutro,
     overflow: 'hidden',
   },
   barraPreenchimento: {
     height: '100%',
-    borderRadius: 4,
+    borderRadius: RAIOS.pill,
   },
   frequenciaLegenda: {
-    marginTop: 8,
-    fontSize: 12,
+    ...TIPOGRAFIA.legenda,
+    color: CORES.textoSecundario,
+  },
+  frequenciaLegendaGrafico: {
+    marginTop: ESPACAMENTO.xxs,
+    gap: ESPACAMENTO.xs,
+  },
+  frequenciaLegendaItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACAMENTO.xs,
+  },
+  frequenciaLegendaCor: {
+    width: ESPACAMENTO.xs,
+    height: ESPACAMENTO.xs,
+    borderRadius: RAIOS.pill,
+  },
+  frequenciaLegendaTexto: {
+    ...TIPOGRAFIA.legenda,
     color: CORES.textoSecundario,
   },
   listaAreas: {
-    gap: 12,
+    gap: ESPACAMENTO.md,
   },
   areaItem: {
-    gap: 4,
+    gap: ESPACAMENTO.xxs,
   },
   areaCabecalho: {
     flexDirection: 'row',
@@ -138,14 +161,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   areaNome: {
-    fontSize: 13,
+    ...TIPOGRAFIA.auxiliar,
     fontWeight: '600',
     color: CORES.texto,
     flex: 1,
     marginRight: 8,
   },
   areaPct: {
-    fontSize: 13,
+    ...TIPOGRAFIA.auxiliar,
     fontWeight: '700',
   },
 });

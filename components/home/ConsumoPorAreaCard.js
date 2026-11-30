@@ -1,9 +1,10 @@
 import { Text, View } from 'react-native';
+import SurfaceCard from '../ui/SurfaceCard';
 import { styles } from '../../styles/HomeScreen.styles';
 
 export default function ConsumoPorAreaCard({ listaAreas }) {
     return (
-        <View style={styles.cardSecao}>
+        <SurfaceCard>
             <Text style={[styles.secaoTitulo, styles.tituloComMargem]}>
                 Consumo por Área
             </Text>
@@ -39,6 +40,6 @@ export default function ConsumoPorAreaCard({ listaAreas }) {
                     ))}
                 </View>
             )}
-        </View>
+        </SurfaceCard>
     );
 }

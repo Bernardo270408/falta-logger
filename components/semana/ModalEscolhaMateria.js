@@ -23,6 +23,7 @@ export default function ModalEscolhaMateria({
 
                     <View style={styles.modalBotoes}>
                         <Pressable
+                            accessibilityRole="button"
                             style={[styles.modalBotao, styles.modalBotaoSim]}
                             onPress={onSim}
                         >
@@ -35,6 +36,7 @@ export default function ModalEscolhaMateria({
                         </Pressable>
 
                         <Pressable
+                            accessibilityRole="button"
                             style={[styles.modalBotao, styles.modalBotaoNao]}
                             onPress={onNao}
                         >
@@ -47,7 +49,11 @@ export default function ModalEscolhaMateria({
                         </Pressable>
                     </View>
 
-                    <Pressable onPress={onFechar} style={styles.modalCancelar}>
+                    <Pressable
+                        accessibilityRole="button"
+                        onPress={onFechar}
+                        style={styles.modalCancelar}
+                    >
                         <Text style={styles.modalCancelarTexto}>Cancelar</Text>
                     </Pressable>
                 </View>

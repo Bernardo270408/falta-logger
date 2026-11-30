@@ -44,7 +44,7 @@ export function percentualConsumo(materia, materiaId, faltas) {
 export function corConsumo(materia, materiaId, faltas) {
   const pct = percentualConsumo(materia, materiaId, faltas);
   if (pct >= 0.75) return CORES.critico;
-  if (pct >= 0.5) return CORES.alerta;
+  if (pct >= 0.5) return CORES.alertaTexto;
   return CORES.normal;
 }
 
