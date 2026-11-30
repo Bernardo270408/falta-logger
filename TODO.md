@@ -2,23 +2,23 @@
 
 
 ## Etapa 1: Estrutura do Projeto, Navegação e Telas Esqueleto
-- [ ] Inicializar projeto Expo (template blank JS) na raiz do repositório.
-- [ ] Conferir `.gitignore` bloqueando `node_modules/` e `.expo/`.
-- [ ] Instalar dependências do React Navigation (Bottom Tabs).
-- [ ] Criar estrutura de pastas: `screens/`, `components/`, `context/`, `util/`.
-- [ ] Criar `util/theme.js` com cores semânticas (`normal`, `alerta`, `critico`, `bloqueado`, `neutro`).
-- [ ] Criar telas esqueleto: `HomeScreen`, `CalendarioScreen`, `SemanaScreen` e `MateriasScreen`.
-- [ ] Configurar navegador principal por abas conectando as 4 telas.
-- [ ] **Git:** Commit da Etapa 1 realizado.
+- [x] Inicializar projeto Expo (template blank JS) na raiz do repositório.
+- [x] Conferir `.gitignore` bloqueando `node_modules/` e `.expo/`.
+- [x] Instalar dependências do React Navigation (Bottom Tabs).
+- [x] Criar estrutura de pastas: `screens/`, `components/`, `context/`, `util/`.
+- [x] Criar `util/theme.js` com cores semânticas (`normal`, `alerta`, `critico`, `bloqueado`, `neutro`).
+- [x] Criar telas esqueleto: `HomeScreen`, `CalendarioScreen`, `SemanaScreen` e `MateriasScreen`.
+- [x] Configurar navegador principal por abas conectando as 4 telas.
+- [x] **Git:** Commit da Etapa 1 realizado.
 
 ## Etapa 2: Camada HTTP (`util/http.js`) e Estado Global (`AppContext`)
-- [ ] Criar `util/http.js` com constante `FIREBASE_URL` no topo e funções `fetch` (`.json`) para `config`, `materias`, `semana` e `faltas`.
-- [ ] Criar helper de data local `YYYY-MM-DD` (sem `toISOString()`).
-- [ ] Criar `context/AppContext.js` com `config`, `materias`, `semana`, `faltas`, `isLoading` e `error`.
-- [ ] Implementar `GET` inicial ao abrir o app + gravação automática de `config/dataInstalacao` no primeiro acesso.
-- [ ] Exibir feedback visual de carregamento (`ActivityIndicator`) na interface.
-- [ ] Exibir mensagem de erro explícita na tela em caso de falha de rede/permissão (com botão de recarregar).
-- [ ] **Git:** Commit da Etapa 2 realizado.
+- [x] Criar `util/http.js` com constante `FIREBASE_URL` no topo e funções `fetch` (`.json`) para `config`, `materias`, `semana` e `faltas`.
+- [x] Criar helper de data local `YYYY-MM-DD` (sem `toISOString()`).
+- [x] Criar `context/AppContext.js` com `config`, `materias`, `semana`, `faltas`, `isLoading` e `error`.
+- [x] Implementar `GET` inicial ao abrir o app + gravação automática de `config/dataInstalacao` no primeiro acesso.
+- [x] Exibir feedback visual de carregamento (`ActivityIndicator`) na interface.
+- [x] Exibir mensagem de erro explícita na tela em caso de falha de rede/permissão (com botão de recarregar).
+- [x] **Git:** Commit da Etapa 2 realizado.
 
 ## Etapa 3: Tela "Matérias" e Modal "Registrar / Editar Matéria"
 - [ ] Implementar `MateriasScreen` com `FlatList` alimentada pelo `AppContext`.
