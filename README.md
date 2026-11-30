@@ -4,20 +4,20 @@ Aplicativo em React Native (Expo Go) para controle estratégico de faltas escola
 
 ## Telas
 
-*(Adicionar 2 ou 3 prints do app rodando antes da entrega final)*
+*(Adicionar 2 ou 3 prints do app rodando antes da entrega final, pq pra interface ainda vai tempo)*
 
 ## Como rodar
+Antes de rodar: abra `util/http.js` e troque a constante `FIREBASE_URL` pela URL do seu Firebase Realtime Database. 
 
 ```bash
-git clone <url do repositório>
+git clone https://github.com/Bernardo270408/falta-logger
 cd falta-logger
 npm install
-npm start
+npx expo start
 ```
 
 Depois leia o QR code com o Expo Go.
 
-Antes de rodar: abra `util/http.js` e troque a constante `FIREBASE_URL` pela URL do seu Firebase Realtime Database.
 
 ## O que dá para fazer no app
 
@@ -36,11 +36,24 @@ Firebase Realtime Database por HTTP (`fetch`):
 
 ## O que eu faria com mais tempo
 
-- Permitir configurar na interface o limite anual de aulas e o saldo pré-registro por disciplina/área.
-- Adicionar grade horária semanal automática para sugerir as disciplinas de cada slot do dia.
-- Adicionar alertas visuais quando uma área estiver próxima do limite de faltas.
+- Utilizaria uma IA para extrair automaticamente as matérias e faltas das fotos de boletins
+- Sugeriria uma melhor distribuição das faltas para o aluno, de modo a não perder conteúdo
 
-## Autores
 
-Nome (e o da dupla) — 3º ano, IFSP Araraquara. Onde usei IA: estruturação inicial das pastas, navegação, Context API e integração HTTP com o Firebase.
+## Autor
 
+Bernardo Duarte Marcelino — 4º ano, IFSP Araraquara. 
+
+Onde usei IA: 
+- Organização inicial das pastas
+- Navegação básica
+- Context API
+- Estilização (odeio JSX)
+- Código repetitivo
+
+Onde NÃO usei IA (>:D): 
+- Idealização do Projeto, sendo 100% autoral e baseado em uma piada interna 
+- UX/UI (tendo passado bons minutos rabiscando papel)
+- Fluxo do usuário (adivinha? papel)
+- Firebase
+- Este documento! (Em partes, porque a IA quis "ajudar" e criou ele no primeiro commit)
