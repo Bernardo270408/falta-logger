@@ -47,11 +47,11 @@
 - [x] **Git:** Commit da Etapa 5 realizado.
 
 ## Etapa 6: Tela "Home" (Painel Principal, Ação Rápida e Gráficos)
-- [ ] Criar card *"Aulas de Hoje"* listando slots de `semana[diaDeHoje]`, cor de consumo e selo *"falta registrada"*.
-- [ ] Criar botão rápido dinâmico (*"Faltar Hoje"* quando sem registro; *"Editar Dia"* quando já houver falta hoje) abrindo o `FaltasModal`.
-- [ ] Criar indicador minimalista de **Frequência Geral (%)**.
-- [ ] Criar gráfico minimalista de barras horizontais de **Consumo por Área**.
-- [ ] **Git:** Commit da Etapa 6 realizado.
+- [x] Criar card *"Aulas de Hoje"* listando slots de `semana[diaDeHoje]`, cor de consumo e selo *"falta registrada"*.
+- [x] Criar botão rápido dinâmico (*"Faltar Hoje"* quando sem registro; *"Editar Dia"* quando já houver falta hoje) abrindo o `FaltasModal`.
+- [x] Criar indicador minimalista de **Frequência Geral (%)**.
+- [x] Criar gráfico minimalista de barras horizontais de **Consumo por Área**.
+- [x] **Git:** Commit da Etapa 6 realizado.
 
 ## Etapa 7: Testes de Resiliência, Limpeza e `README.md`
 - [ ] Testar erro de rede trocando temporariamente a URL em `util/http.js` e validar aviso na tela.
