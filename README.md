@@ -43,6 +43,8 @@ Firebase Realtime Database por HTTP (`fetch`):
 ## Autor
 
 Bernardo Duarte Marcelino — 4º ano, IFSP Araraquara. 
+Manuela Antunes Maganha — 4º ano, IFSP Araraquara. 
+Nalany Moreira Oliveira — 4º ano, IFSP Araraquara. 
 
 Onde usei IA: 
 - Organização inicial das pastas
