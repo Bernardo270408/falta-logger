@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View } from 'react-native';
 import { corConsumo, totalFaltasMateria } from '../../context/AppContext';
 import { CORES } from '../../util/theme';
-import { styles } from './MateriasScreen.styles';
+import { styles } from '../../styles/MateriasScreen.styles';
 
 export default function CardMateria({ id, materia, faltas, onEditar }) {
   const total = totalFaltasMateria(materia, id, faltas);

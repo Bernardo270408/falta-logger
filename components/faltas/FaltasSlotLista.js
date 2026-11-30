@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View } from 'react-native';
 import { CORES } from '../../util/theme';
-import { styles } from './FaltasModal.styles';
+import { styles } from '../../styles/FaltasModal.styles';
 
 export default function FaltasSlotLista({
   slots,

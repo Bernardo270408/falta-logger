@@ -10,7 +10,7 @@ import MateriaModal from '../components/materias/MateriaModal';
 import ColunaSemana from '../components/semana/ColunaSemana';
 import ModalEscolhaMateria from '../components/semana/ModalEscolhaMateria';
 import ModalSelecionarMateria from '../components/semana/ModalSelecionarMateria';
-import { styles } from '../components/semana/SemanaScreen.styles';
+import { styles } from '../styles/SemanaScreen.styles';
 import { useSemanaGrade } from '../hooks/useSemanaGrade';
 import { COLUNAS_SEMANA } from '../util/semanaGrade';
 import { CORES } from '../util/theme';

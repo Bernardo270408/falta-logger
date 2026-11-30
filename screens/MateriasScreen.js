@@ -3,7 +3,7 @@ import { FlatList, Pressable, View } from 'react-native';
 import CardMateria from '../components/materias/CardMateria';
 import EstadoVazioMaterias from '../components/materias/EstadoVazioMaterias';
 import MateriaModal from '../components/materias/MateriaModal';
-import { styles } from '../components/materias/MateriasScreen.styles';
+import { styles } from '../styles/MateriasScreen.styles';
 import { useMateriasModal } from '../hooks/useMateriasModal';
 import { CORES } from '../util/theme';
 

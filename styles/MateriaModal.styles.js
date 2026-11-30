@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { CORES } from '../../util/theme';
+import { CORES } from '../util/theme';
 
 export const styles = StyleSheet.create({
   overlay: {

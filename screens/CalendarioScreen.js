@@ -11,7 +11,7 @@ import CalendarioGrade from '../components/calendario/CalendarioGrade';
 import CalendarioLegenda from '../components/calendario/CalendarioLegenda';
 import CalendarioNavegacao from '../components/calendario/CalendarioNavegacao';
 import FaltasModal from '../components/faltas/FaltasModal';
-import { styles } from '../components/calendario/CalendarioScreen.styles';
+import { styles } from '../styles/CalendarioScreen.styles';
 import { useApp } from '../context/AppContext';
 import { useCalendarioMes } from '../hooks/useCalendarioMes';
 import { CORES } from '../util/theme';

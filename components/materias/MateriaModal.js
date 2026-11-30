@@ -12,7 +12,7 @@ import { useMateriaForm } from '../../hooks/useMateriaForm';
 import { CORES } from '../../util/theme';
 import AreaSugestoes from './AreaSugestoes';
 import FormCampo from '../ui/FormCampo';
-import { styles } from './MateriaModal.styles';
+import { styles } from '../../styles/MateriaModal.styles';
 import MateriaModalAcoes from './MateriaModalAcoes';
 
 export default function MateriaModal({

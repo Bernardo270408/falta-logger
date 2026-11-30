@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useFaltasDiaForm } from '../../hooks/useFaltasDiaForm';
 import { CORES } from '../../util/theme';
-import { styles } from './FaltasModal.styles';
+import { styles } from '../../styles/FaltasModal.styles';
 import FaltasSlotLista from './FaltasSlotLista';
 import FormCampo from '../ui/FormCampo';
 

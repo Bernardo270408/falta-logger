@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { LARGURA_COLUNA } from '../../util/semanaGrade';
-import { CORES } from '../../util/theme';
+import { LARGURA_COLUNA } from '../util/semanaGrade';
+import { CORES } from '../util/theme';
 
 export const styles = StyleSheet.create({
   container: {

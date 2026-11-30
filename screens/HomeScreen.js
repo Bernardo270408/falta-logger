@@ -3,7 +3,7 @@ import FaltasModal from '../components/faltas/FaltasModal';
 import AulasHojeCard from '../components/home/AulasHojeCard';
 import ConsumoPorAreaCard from '../components/home/ConsumoPorAreaCard';
 import FrequenciaGeralCard from '../components/home/FrequenciaGeralCard';
-import { styles } from '../components/home/HomeScreen.styles';
+import { styles } from '../styles/HomeScreen.styles';
 import { useHomeResumo } from '../hooks/useHomeResumo';
 
 export default function HomeScreen() {
