@@ -1,6 +1,17 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { obterDataLocalHoje } from '../util/date';
-import { buscarDadosIniciais, salvarDataInstalacao } from '../util/http';
+import {
+  atualizarDiaSemana,
+  atualizarMateria,
+  buscarDadosIniciais,
+  criarMateria,
+  removerFaltasDaMateria,
+  removerMateria,
+  salvarDataInstalacao,
+} from '../util/http';
+import { CORES } from '../util/theme';
+
+// ─── Constantes ───────────────────────────────────────────────────────────────
 
 const SEMANA_VAZIA = {
   dom: [],
@@ -12,6 +23,54 @@ const SEMANA_VAZIA = {
   sab: [],
 };
 
+// ─── Helpers de cálculo (exportados para uso nas telas) ───────────────────────
+
+/**
+ * Conta quantas vezes a matéria apareceu nas entradas de faltas.
+ * @param {string} materiaId
+ * @param {Object} faltas - estado global de faltas { [data]: { registros: [...] } }
+ * @returns {number}
+ */
+export function contarFaltasRegistradas(materiaId, faltas) {
+  let total = 0;
+  for (const registroDia of Object.values(faltas || {})) {
+    if (!registroDia?.registros) continue;
+    total += registroDia.registros.filter((r) => r.materiaId === materiaId).length;
+  }
+  return total;
+}
+
+/**
+ * Retorna o total de faltas de uma matéria (pré-registro + registradas).
+ */
+export function totalFaltasMateria(materia, materiaId, faltas) {
+  const preRegistro = Number(materia.faltasPreRegistro) || 0;
+  const registradas = contarFaltasRegistradas(materiaId, faltas);
+  return preRegistro + registradas;
+}
+
+/**
+ * Calcula o percentual de consumo em relação ao limite de faltas (0–1+).
+ */
+export function percentualConsumo(materia, materiaId, faltas) {
+  const total = totalFaltasMateria(materia, materiaId, faltas);
+  const limite = Number(materia.limiteFaltas) || 1;
+  return total / limite;
+}
+
+/**
+ * Retorna a cor semântica de acordo com o percentual de consumo.
+ * <50% → normal | 50%-<75% → alerta | ≥75% → crítico
+ */
+export function corConsumo(materia, materiaId, faltas) {
+  const pct = percentualConsumo(materia, materiaId, faltas);
+  if (pct >= 0.75) return CORES.critico;
+  if (pct >= 0.5) return CORES.alerta;
+  return CORES.normal;
+}
+
+// ─── Context ──────────────────────────────────────────────────────────────────
+
 const AppContext = createContext({
   config: { dataInstalacao: null },
   materias: {},
@@ -20,14 +79,14 @@ const AppContext = createContext({
   isLoading: true,
   error: null,
   carregarDados: async () => {},
+  adicionarMateria: async () => {},
+  editarMateria: async () => {},
+  excluirMateria: async () => {},
 });
 
 function normalizarSemana(dadosSemana) {
   const resultado = { ...SEMANA_VAZIA };
-  if (!dadosSemana) {
-    return resultado;
-  }
-
+  if (!dadosSemana) return resultado;
   for (const dia of Object.keys(SEMANA_VAZIA)) {
     resultado[dia] = Array.isArray(dadosSemana[dia]) ? dadosSemana[dia] : [];
   }
@@ -42,10 +101,11 @@ export function AppProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // ── Carga inicial ──────────────────────────────────────────────────────────
+
   async function carregarDados() {
     setIsLoading(true);
     setError(null);
-
     try {
       const dados = await buscarDadosIniciais();
 
@@ -71,6 +131,111 @@ export function AppProvider({ children }) {
     carregarDados();
   }, []);
 
+  // ── Actions de Matérias ────────────────────────────────────────────────────
+
+  /**
+   * Cria uma nova matéria no Firebase e atualiza o estado local.
+   * @param {Object} dadosMateria - { nome, professor, area, faltasPreRegistro, limiteFaltas }
+   * @returns {string} id gerado pelo Firebase
+   */
+  async function adicionarMateria(dadosMateria) {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const id = await criarMateria(dadosMateria);
+      setMaterias((prev) => ({ ...prev, [id]: dadosMateria }));
+      return id;
+    } catch (e) {
+      setError(e.message || 'Erro ao criar matéria.');
+      throw e;
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  /**
+   * Edita uma matéria existente no Firebase e atualiza o estado local.
+   * @param {string} id
+   * @param {Object} dadosMateria
+   */
+  async function editarMateria(id, dadosMateria) {
+    setIsLoading(true);
+    setError(null);
+    try {
+      await atualizarMateria(id, dadosMateria);
+      setMaterias((prev) => ({ ...prev, [id]: dadosMateria }));
+    } catch (e) {
+      setError(e.message || 'Erro ao editar matéria.');
+      throw e;
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  /**
+   * Exclusão em cascata: remove a matéria de /materias, remove seus slots de
+   * todas as colunas de /semana e remove/limpa seus registros em /faltas,
+   * sincronizando o estado global ao final.
+   * @param {string} materiaId
+   */
+  async function excluirMateria(materiaId) {
+    setIsLoading(true);
+    setError(null);
+    try {
+      // 1. Remove a matéria do nó /materias
+      await removerMateria(materiaId);
+
+      // 2. Remove os slots da matéria nas 7 colunas de /semana
+      const novosSemana = { ...semana };
+      const diasAtualizados = [];
+
+      for (const dia of Object.keys(SEMANA_VAZIA)) {
+        const slotsOriginais = semana[dia] || [];
+        const slotsFiltrados = slotsOriginais.filter((id) => id !== materiaId);
+        if (slotsFiltrados.length !== slotsOriginais.length) {
+          novosSemana[dia] = slotsFiltrados;
+          diasAtualizados.push(atualizarDiaSemana(dia, slotsFiltrados));
+        }
+      }
+
+      // 3. Remove/limpa os registros de faltas vinculados à matéria em /faltas
+      await Promise.all([
+        ...diasAtualizados,
+        removerFaltasDaMateria(materiaId, faltas),
+      ]);
+
+      // 4. Atualiza o estado global sincronizado
+      setMaterias((prev) => {
+        const novo = { ...prev };
+        delete novo[materiaId];
+        return novo;
+      });
+      setSemana(novosSemana);
+
+      // Recalcula faltas localmente para evitar GET extra
+      setFaltas((prevFaltas) => {
+        const novasFaltas = {};
+        for (const [data, registroDia] of Object.entries(prevFaltas)) {
+          if (!registroDia?.registros) continue;
+          const registrosFiltrados = registroDia.registros.filter(
+            (r) => r.materiaId !== materiaId
+          );
+          if (registrosFiltrados.length > 0) {
+            novasFaltas[data] = { ...registroDia, registros: registrosFiltrados };
+          }
+        }
+        return novasFaltas;
+      });
+    } catch (e) {
+      setError(e.message || 'Erro ao excluir matéria.');
+      throw e;
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  // ── Valor do contexto ──────────────────────────────────────────────────────
+
   const valor = {
     config,
     materias,
@@ -79,6 +244,9 @@ export function AppProvider({ children }) {
     isLoading,
     error,
     carregarDados,
+    adicionarMateria,
+    editarMateria,
+    excluirMateria,
   };
 
   return <AppContext.Provider value={valor}>{children}</AppContext.Provider>;

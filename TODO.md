@@ -21,12 +21,12 @@
 - [x] **Git:** Commit da Etapa 2 realizado.
 
 ## Etapa 3: Tela "Matérias" e Modal "Registrar / Editar Matéria"
-- [ ] Implementar `MateriasScreen` com `FlatList` alimentada pelo `AppContext`.
-- [ ] Exibir nos cards: nome, área, contagem `(faltasPreRegistro + faltasRegistradas) / limiteFaltas` e indicador colorido.
-- [ ] Criar `MateriaModal` (modos criar e editar) com campos: Nome, Professor (opcional), Área, Faltas Pré-Registro ($\ge 0$) e Limite de Faltas ($> 0$).
-- [ ] Implementar validação inline (campos obrigatórios, inteiros válidos e bloqueio de nome duplicado case-insensitive).
-- [ ] Adicionar botões de sugestão rápida de áreas únicas já cadastradas abaixo do campo Área.
-- [ ] Implementar exclusão em cascata (hard delete) no modo edição com modal de confirmação (limpa `/materias`, `/semana` e `/faltas`).
+- [x] Implementar `MateriasScreen` com `FlatList` alimentada pelo `AppContext`.
+- [x] Exibir nos cards: nome, área, contagem `(faltasPreRegistro + faltasRegistradas) / limiteFaltas` e indicador colorido.
+- [x] Criar `MateriaModal` (modos criar e editar) com campos: Nome, Professor (opcional), Área, Faltas Pré-Registro ($\ge 0$) e Limite de Faltas ($> 0$).
+- [x] Implementar validação inline (campos obrigatórios, inteiros válidos e bloqueio de nome duplicado case-insensitive).
+- [x] Adicionar botões de sugestão rápida de áreas únicas já cadastradas abaixo do campo Área.
+- [x] Implementar exclusão em cascata (hard delete) no modo edição com modal de confirmação (limpa `/materias`, `/semana` e `/faltas`).
 - [ ] **Git:** Commit da Etapa 3 realizado.
 
 ## Etapa 4: Tela "Semana" (Quadro Estilo Trello)

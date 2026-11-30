@@ -104,3 +104,31 @@ export function removerFaltaDia(data) {
     method: 'DELETE',
   });
 }
+
+// --- Helpers para exclusão em cascata de matéria ---
+
+// Atualiza os registros de um dia de faltas removendo entradas de uma matéria específica.
+// Se após a remoção não restar nenhum registro, deleta o dia inteiro.
+export async function removerFaltasDaMateria(materiaId, faltasAtuais) {
+  const promises = [];
+
+  for (const [data, registroDia] of Object.entries(faltasAtuais)) {
+    if (!registroDia || !Array.isArray(registroDia.registros)) continue;
+
+    const registrosFiltrados = registroDia.registros.filter(
+      (r) => r.materiaId !== materiaId
+    );
+
+    if (registrosFiltrados.length === 0) {
+      // Nenhum registro restante → remove o dia inteiro
+      promises.push(removerFaltaDia(data));
+    } else if (registrosFiltrados.length !== registroDia.registros.length) {
+      // Ainda há registros de outras matérias → atualiza o dia
+      promises.push(
+        salvarFaltaDia(data, { ...registroDia, registros: registrosFiltrados })
+      );
+    }
+  }
+
+  return Promise.all(promises);
+}
