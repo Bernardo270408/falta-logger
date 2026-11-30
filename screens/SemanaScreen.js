@@ -305,6 +305,7 @@ export default function SemanaScreen() {
   const [modalSeletor, setModalSeletor] = useState(false);
   const [modalNovaMateria, setModalNovaMateria] = useState(false);
   const [salvandoDia, setSalvandoDia] = useState(null);       // qual dia está sendo salvo
+  const [erro, setErro] = useState('');
 
   // ── Helpers de abertura de modais ─────────────────────────────────────────
 
@@ -337,8 +338,11 @@ export default function SemanaScreen() {
     setModalSeletor(false);
     if (!diaAlvo) return;
     setSalvandoDia(diaAlvo);
+    setErro('');
     try {
       await adicionarSlot(diaAlvo, materiaId);
+    } catch (e) {
+      setErro(e.message || 'Não foi possível adicionar a aula.');
     } finally {
       setSalvandoDia(null);
       setDiaAlvo(null);
@@ -350,13 +354,16 @@ export default function SemanaScreen() {
     // onSalvar é chamado pelo MateriaModal com o id gerado
     if (!diaAlvo || !novoId) return;
     setSalvandoDia(diaAlvo);
+    setErro('');
     try {
       await adicionarSlot(diaAlvo, novoId);
+    } catch (e) {
+      setErro(e.message || 'Não foi possível adicionar a aula.');
     } finally {
       setSalvandoDia(null);
+      // diaAlvo permanece para garantir que o slot seja adicionado; limpamos após
+      setDiaAlvo(null);
     }
-    // diaAlvo permanece para garantir que o slot seja adicionado; limpamos após
-    setDiaAlvo(null);
   }
 
   // Reordenar slots dentro da coluna
@@ -364,8 +371,11 @@ export default function SemanaScreen() {
     async (dia, deIndex, paraIndex) => {
       if (paraIndex < 0 || paraIndex >= semana[dia].length) return;
       setSalvandoDia(dia);
+      setErro('');
       try {
         await reordenarSlots(dia, deIndex, paraIndex);
+      } catch (e) {
+        setErro(e.message || 'Não foi possível reordenar as aulas.');
       } finally {
         setSalvandoDia(null);
       }
@@ -377,8 +387,11 @@ export default function SemanaScreen() {
   const handleRemoverSlot = useCallback(
     async (dia, index) => {
       setSalvandoDia(dia);
+      setErro('');
       try {
         await removerSlot(dia, index);
+      } catch (e) {
+        setErro(e.message || 'Não foi possível remover a aula.');
       } finally {
         setSalvandoDia(null);
       }
@@ -401,6 +414,17 @@ export default function SemanaScreen() {
         <View style={styles.loadingBanner}>
           <ActivityIndicator size="small" color={CORES.primaria} />
           <Text style={styles.loadingTexto}>Sincronizando…</Text>
+        </View>
+      )}
+
+      {/* Banner de erro de rede */}
+      {Boolean(erro) && (
+        <View style={styles.erroBanner}>
+          <Ionicons name="alert-circle-outline" size={16} color={CORES.critico} />
+          <Text style={styles.erroBannerTexto}>{erro}</Text>
+          <Pressable onPress={() => setErro('')} hitSlop={8}>
+            <Ionicons name="close" size={16} color={CORES.critico} />
+          </Pressable>
         </View>
       )}
 
@@ -482,6 +506,21 @@ const styles = StyleSheet.create({
   loadingTexto: {
     fontSize: 12,
     color: CORES.textoSecundario,
+  },
+  erroBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    backgroundColor: CORES.erroFundo,
+    borderBottomWidth: 1,
+    borderBottomColor: CORES.critico,
+  },
+  erroBannerTexto: {
+    flex: 1,
+    fontSize: 12,
+    color: CORES.critico,
   },
 
   // Quadro horizontal
