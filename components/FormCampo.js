@@ -10,6 +10,9 @@ export default function FormCampo({
   teclado = 'default',
   desabilitado = false,
   dica,
+  multiline = false,
+  maxLength,
+  estiloInput,
 }) {
   return (
     <View style={styles.campo}>
@@ -17,6 +20,8 @@ export default function FormCampo({
       <TextInput
         style={[
           styles.campoInput,
+          multiline && styles.campoMultiline,
+          estiloInput,
           erro ? styles.campoInputErro : null,
           desabilitado ? styles.desabilitadoInput : null,
         ]}
@@ -26,6 +31,8 @@ export default function FormCampo({
         placeholderTextColor={CORES.borda}
         keyboardType={teclado}
         editable={!desabilitado}
+        multiline={multiline}
+        maxLength={maxLength}
         autoCapitalize={teclado === 'default' ? 'sentences' : 'none'}
       />
       {dica && !erro ? <Text style={styles.campoDica}>{dica}</Text> : null}
@@ -53,6 +60,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: CORES.texto,
     backgroundColor: CORES.fundo,
+  },
+  campoMultiline: {
+    minHeight: 68,
+    textAlignVertical: 'top',
   },
   campoInputErro: {
     borderColor: CORES.critico,
