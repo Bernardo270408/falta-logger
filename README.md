@@ -58,7 +58,7 @@ Onde usei IA:
 - Estilização (odeio JSX)
 - Código repetitivo
 
-Onde NÃO usei IA (>:D): 
+Onde NÃO usamos IA (>:D): 
 - Idealização do Projeto, sendo 100% autoral e baseado em uma piada interna 
 - UX/UI (tendo passado bons minutos rabiscando papel)
 - Fluxo do usuário (adivinha? papel)
