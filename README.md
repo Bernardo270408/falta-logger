@@ -4,10 +4,10 @@ Aplicativo em React Native (Expo Go) para controle estratégico de faltas escola
 
 ## Telas
 <div style="flex-direction:row">
-![pagina 1](images/PAG1.png)
-![pagina 2](images/PAG2.png)
-![pagina 3](images/PAG3.png)
-![pagina 4](images/PAG4.png)
+  <img src="images/PAG1.png"/>
+  <img src="images/PAG2.png"/>
+  <img src="images/PAG3.png"/>
+  <img src="images/PAG4.png"/>
 </div>
 
 
